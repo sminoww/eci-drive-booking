@@ -51,6 +51,9 @@ export const isDuplicateKey = (err: unknown, key?: string): boolean => {
           user: process.env.DB_USER ?? 'root',
           password: process.env.DB_PASSWORD ?? '',
           database: process.env.DB_NAME ?? 'eci_drive',
+          // MySQL 8 + Docker en local : le 1er login caching_sha2 sans TLS a besoin
+          // de la cle publique du serveur. A laisser a false en prod (utiliser TLS).
+          allowPublicKeyRetrieval: process.env.DB_ALLOW_PUBLIC_KEY_RETRIEVAL === 'true',
           connectionLimit: 20,
           timezone: 'Z',
           dateStrings: false,

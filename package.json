@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "build": "tsc -p tsconfig.json",
-    "start": "node dist/main.js",
+    "start": "node --env-file-if-exists=.env dist/main.js",
     "db:init": "mysql -h ${DB_HOST:-127.0.0.1} -P ${DB_PORT:-3306} -u ${DB_USER:-root} ${DB_PASSWORD:+-p$DB_PASSWORD} < sql/schema.sql",
     "test:race": "node scripts/race-test.mjs"
   },
@@ -22,5 +22,8 @@
     "@types/express": "^5.0.6",
     "@types/node": "^26.6.12",
     "typescript": "^7.1.2"
+  },
+  "engines": {
+    "node": ">=22.9"
   }
 }

@@ -6,15 +6,24 @@ Le probleme traite : deux clients qui reservent le meme creneau vehicule au meme
 
 ## Lancer
 
+Prerequis : Node 22.9+ et Docker Desktop lance.
+
 ```bash
 npm install
-docker compose up -d                  # MySQL 8.4, schema charge automatiquement
-cp .env.example .env                  # puis exporter les variables, ou les passer en ligne
+docker compose up -d                  # MySQL 8.4, schema charge automatiquement (~20 s au 1er demarrage)
+cp .env.example .env                  # Windows : copy .env.example .env
 npm run build
-DB_USER=root DB_PASSWORD=root npm start
+npm start                             # charge .env tout seul
+```
+
+Dans un 2e terminal :
+
+```bash
 npm run test:race                     # 50 requetes simultanees par defaut
 node scripts/race-test.mjs 200        # ou plus
 ```
+
+Si `npm start` affiche `ECONNREFUSED` ou `Access denied`, MySQL n'a pas fini de demarrer : attendre 20 s et relancer.
 
 Sans Docker : `mysql -u root < sql/schema.sql`, puis `DB_SOCKET=/var/run/mysqld/mysqld.sock` si MySQL tourne en local.
 
